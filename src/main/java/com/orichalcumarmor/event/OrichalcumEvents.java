@@ -27,7 +27,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-@EventBusSubscriber(modid = OrichalcumMod.MOD_ID)
+@EventBusSubscriber(modid = OrichalcumMod.MOD_ID, bus = EventBusSubscriber.Bus.GAME)
 public class OrichalcumEvents {
     private static final ResourceLocation SPRINT_BOOST_ID =
             ResourceLocation.fromNamespaceAndPath(OrichalcumMod.MOD_ID, "orichalcum_sprint_boost");
@@ -39,20 +39,26 @@ public class OrichalcumEvents {
                 && player.getItemBySlot(EquipmentSlot.FEET).is(ModItems.ORICHALCUM_BOOTS.get());
     }
 
+    private static void refreshAmbientEffect(Player player, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect) {
+        MobEffectInstance existing = player.getEffect(effect);
+        if (existing == null || existing.getDuration() < 260) {
+            player.addEffect(new MobEffectInstance(effect, 360, 0, true, false, false));
+        }
+    }
+
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
-        if (player.level().isClientSide()) {
-            return;
-        }
-
         boolean fullSet = hasFullOrichalcumArmor(player);
-        AttributeInstance moveSpeed = player.getAttribute(Attributes.MOVEMENT_SPEED);
 
-        // 1. Double Sprint Speed (configurable multiplier) while sprinting in full Orichalcum Armor
+        // 1. Double Sprint Speed on both client and server for instant, zero-lag responsiveness
+        AttributeInstance moveSpeed = player.getAttribute(Attributes.MOVEMENT_SPEED);
         if (moveSpeed != null) {
             if (fullSet && player.isSprinting()) {
-                double bonus = Math.max(0.0, OrichalcumConfig.SPRINT_SPEED_MULTIPLIER.get() - 1.0);
+                double mult = OrichalcumConfig.SPEC.isLoaded()
+                        ? OrichalcumConfig.SPRINT_SPEED_MULTIPLIER.get()
+                        : 2.0;
+                double bonus = Math.max(0.0, mult - 1.0);
                 AttributeModifier existing = moveSpeed.getModifier(SPRINT_BOOST_ID);
                 if (existing == null || Math.abs(existing.amount() - bonus) > 0.001) {
                     moveSpeed.addOrUpdateTransientModifier(new AttributeModifier(
@@ -63,26 +69,28 @@ public class OrichalcumEvents {
             }
         }
 
-        if (!fullSet) {
+        if (player.level().isClientSide() || !fullSet) {
             return;
         }
 
-        // 2. Permanent Darkvision (Night Vision with 320-tick buffer to prevent screen flicker)
-        if (OrichalcumConfig.ENABLE_DARKVISION.get() && player.tickCount % 20 == 0) {
-            player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 320, 0, true, false, false));
+        boolean darkvision = !OrichalcumConfig.SPEC.isLoaded() || OrichalcumConfig.ENABLE_DARKVISION.get();
+        boolean elementalImmunity = !OrichalcumConfig.SPEC.isLoaded() || OrichalcumConfig.ENABLE_ELEMENTAL_IMMUNITY.get();
+
+        // 2. Permanent Darkvision (instant on equip, 360-tick buffer prevents vanilla <10s flicker)
+        if (darkvision) {
+            refreshAmbientEffect(player, MobEffects.NIGHT_VISION);
         }
 
         // 3. Lava, Fire & Drowning Immunity upkeep
-        if (OrichalcumConfig.ENABLE_ELEMENTAL_IMMUNITY.get()) {
+        if (elementalImmunity) {
             if (player.isOnFire()) {
                 player.clearFire();
             }
             if (player.getAirSupply() < player.getMaxAirSupply()) {
                 player.setAirSupply(player.getMaxAirSupply());
             }
-            if (player.tickCount % 20 == 0) {
-                player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 320, 0, true, false, false));
-            }
+            refreshAmbientEffect(player, MobEffects.FIRE_RESISTANCE);
+            refreshAmbientEffect(player, MobEffects.WATER_BREATHING);
         }
     }
 

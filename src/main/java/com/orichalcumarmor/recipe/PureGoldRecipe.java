@@ -7,13 +7,27 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
-import net.minecraft.world.item.crafting.CustomRecipe;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.world.item.crafting.ShapedRecipePattern;
 import net.minecraft.world.level.Level;
 
-public class PureGoldRecipe extends CustomRecipe {
+import java.util.Map;
+
+public class PureGoldRecipe extends ShapedRecipe {
     public PureGoldRecipe(CraftingBookCategory category) {
-        super(category);
+        super(
+                "",
+                category,
+                ShapedRecipePattern.of(
+                        Map.of('C', Ingredient.of(new ItemStack(ModItems.CONDENSED_GOLD_BLOCK.get(), 64))),
+                        "CCC",
+                        "CCC",
+                        "CCC"
+                ),
+                new ItemStack(ModItems.PURE_GOLD_BLOCK.get(), 1)
+        );
     }
 
     @Override
@@ -34,11 +48,6 @@ public class PureGoldRecipe extends CustomRecipe {
     @Override
     public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
         return new ItemStack(ModItems.PURE_GOLD_BLOCK.get(), 1);
-    }
-
-    @Override
-    public boolean canCraftInDimensions(int width, int height) {
-        return width >= 3 && height >= 3;
     }
 
     @Override

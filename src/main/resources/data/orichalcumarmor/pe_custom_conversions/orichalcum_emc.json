@@ -1,5 +1,5 @@
 {
-  "comment": "Maps the custom 9-stack Pure Gold forging recipe for ProjectE so Pure Gold, Golden Cross, Church Altar, and Sanctified Enchanting Table all receive exact EMC values.",
+  "comment": "Maps and pins exact ProjectE EMC values for Pure Gold (576 Condensed Gold Blocks) and every sanctuary block crafted from it.",
   "groups": {
     "pure_gold_forging": {
       "comment": "Pure Gold forged from Condensed Gold Blocks",
@@ -12,6 +12,14 @@
           }
         }
       ]
+    }
+  },
+  "values": {
+    "after": {
+      "orichalcumarmor:pure_gold_block": 95551488,
+      "orichalcumarmor:church_altar": 286657680,
+      "orichalcumarmor:golden_cross": 477757440,
+      "orichalcumarmor:sanctified_enchanting_table": 764428704
     }
   }
 }
