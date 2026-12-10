@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "orichalcumarmor:condensed_gold_block",
+    "orichalcumarmor:pure_gold_block",
+    "orichalcumarmor:golden_cross",
+    "orichalcumarmor:sanctified_enchanting_table",
+    "orichalcumarmor:church_altar"
+  ]
+}

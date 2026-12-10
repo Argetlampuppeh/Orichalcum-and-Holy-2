@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA",
+    "AAA",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:gold_block"
+    }
+  },
+  "result": {
+    "id": "orichalcumarmor:condensed_gold_block",
+    "count": 1
+  }
+}

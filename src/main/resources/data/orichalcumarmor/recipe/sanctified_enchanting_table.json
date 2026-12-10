@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "orichalcumarmor:pure_gold_block"
+    },
+    "B": {
+      "item": "minecraft:enchanting_table"
+    }
+  },
+  "result": {
+    "id": "orichalcumarmor:sanctified_enchanting_table",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA",
+    "BCB",
+    "CBC"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:white_wool"
+    },
+    "B": {
+      "item": "orichalcumarmor:pure_gold_block"
+    },
+    "C": {
+      "item": "minecraft:quartz_pillar"
+    }
+  },
+  "result": {
+    "id": "orichalcumarmor:church_altar",
+    "count": 1
+  }
+}

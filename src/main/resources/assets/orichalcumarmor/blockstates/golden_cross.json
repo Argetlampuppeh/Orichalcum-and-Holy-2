@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "orichalcumarmor:block/golden_cross"
+    },
+    "facing=east": {
+      "model": "orichalcumarmor:block/golden_cross",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "orichalcumarmor:block/golden_cross",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "orichalcumarmor:block/golden_cross",
+      "y": 270
+    }
+  }
+}

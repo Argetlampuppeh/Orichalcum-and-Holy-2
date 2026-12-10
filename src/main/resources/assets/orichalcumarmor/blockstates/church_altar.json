@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "orichalcumarmor:block/church_altar"
+    },
+    "facing=east": {
+      "model": "orichalcumarmor:block/church_altar",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "orichalcumarmor:block/church_altar",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "orichalcumarmor:block/church_altar",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "gold": "orichalcumarmor:block/golden_cross",
+    "pure": "orichalcumarmor:block/pure_gold_block",
+    "particle": "orichalcumarmor:block/pure_gold_block"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        4
+      ],
+      "to": [
+        13,
+        2,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pure"
+        },
+        "south": {
+          "texture": "#pure"
+        },
+        "east": {
+          "texture": "#pure"
+        },
+        "west": {
+          "texture": "#pure"
+        },
+        "up": {
+          "texture": "#pure"
+        },
+        "down": {
+          "texture": "#pure"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        2,
+        5.5
+      ],
+      "to": [
+        11,
+        4,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        },
+        "up": {
+          "texture": "#gold"
+        },
+        "down": {
+          "texture": "#gold"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        4,
+        6.5
+      ],
+      "to": [
+        9.5,
+        30,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        },
+        "up": {
+          "texture": "#pure"
+        },
+        "down": {
+          "texture": "#gold"
+        }
+      }
+    },
+    {
+      "from": [
+        -1,
+        19,
+        6.5
+      ],
+      "to": [
+        17,
+        22,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#pure"
+        },
+        "west": {
+          "texture": "#pure"
+        },
+        "up": {
+          "texture": "#gold"
+        },
+        "down": {
+          "texture": "#gold"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        18,
+        6
+      ],
+      "to": [
+        10.5,
+        23,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pure"
+        },
+        "south": {
+          "texture": "#pure"
+        },
+        "east": {
+          "texture": "#pure"
+        },
+        "west": {
+          "texture": "#pure"
+        },
+        "up": {
+          "texture": "#pure"
+        },
+        "down": {
+          "texture": "#pure"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        35,
+        0
+      ],
+      "translation": [
+        0,
+        -3.5,
+        0
+      ],
+      "scale": [
+        0.48,
+        0.48,
+        0.48
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        -1,
+        0
+      ],
+      "scale": [
+        0.38,
+        0.38,
+        0.38
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        35,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        1.5,
+        0
+      ],
+      "scale": [
+        0.35,
+        0.35,
+        0.35
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " A ",
+    "AAA",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "orichalcumarmor:pure_gold_block"
+    }
+  },
+  "result": {
+    "id": "orichalcumarmor:golden_cross",
+    "count": 1
+  }
+}

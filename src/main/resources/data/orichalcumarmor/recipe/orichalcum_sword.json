@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:gold_block"
+    },
+    "B": {
+      "item": "projecte:rm_sword"
+    }
+  },
+  "result": {
+    "id": "orichalcumarmor:orichalcum_sword",
+    "count": 1
+  }
+}
