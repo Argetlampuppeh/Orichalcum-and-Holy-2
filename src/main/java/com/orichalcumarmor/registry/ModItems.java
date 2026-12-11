@@ -1,6 +1,7 @@
 package com.orichalcumarmor.registry;
 
 import com.orichalcumarmor.OrichalcumMod;
+import com.orichalcumarmor.item.ClarentItem;
 import com.orichalcumarmor.item.OrichalcumArmorItem;
 import com.orichalcumarmor.item.OrichalcumSwordItem;
 import com.orichalcumarmor.item.SanctuaryBlockItem;
@@ -45,7 +46,7 @@ public class ModItems {
                     ModBlocks.PURE_GOLD_BLOCK.get(),
                     new Item.Properties().rarity(Rarity.EPIC).fireResistant(),
                     "Radiant, holy gold forged from 9 full stacks of Condensed Gold.",
-                    "Used to craft the Golden Cross, Church Altar, and Sanctified Enchanting Table.",
+                    "Used to craft Clarent, the Golden Cross, Church Altar, and Sanctified Enchanting Table.",
                     ChatFormatting.YELLOW
             ));
 
@@ -63,7 +64,7 @@ public class ModItems {
             () -> new SanctuaryBlockItem(
                     ModBlocks.SANCTIFIED_ENCHANTING_TABLE.get(),
                     new Item.Properties().rarity(Rarity.EPIC).fireResistant(),
-                    "Bestows Looting X on Orichalcum gear.",
+                    "Bestows Looting X on Orichalcum gear & Clarent.",
                     "Bestows Fortune X on ProjectE Dark Matter & Red Matter tools.",
                     ChatFormatting.LIGHT_PURPLE
             ));
@@ -94,7 +95,7 @@ public class ModItems {
             () -> new OrichalcumArmorItem(ModArmorMaterials.ORICHALCUM, ArmorItem.Type.BOOTS,
                     new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
 
-    // Orichalcum Sword
+    // Orichalcum Sword (17 total damage = 8.5 hearts)
     public static final DeferredItem<OrichalcumSwordItem> ORICHALCUM_SWORD = ITEMS.register("orichalcum_sword",
             () -> new OrichalcumSwordItem(ORICHALCUM_TIER,
                     new Item.Properties()
@@ -102,4 +103,13 @@ public class ModItems {
                             .rarity(Rarity.EPIC)
                             .fireResistant()
                             .attributes(SwordItem.createAttributes(ORICHALCUM_TIER, 4, -2.2F))));
+
+    // Clarent — Upgraded Royal Sword (1 base + 12 tier + 11 sword = 24 total damage = 12.0 hearts)
+    public static final DeferredItem<ClarentItem> CLARENT = ITEMS.register("clarent",
+            () -> new ClarentItem(ORICHALCUM_TIER,
+                    new Item.Properties()
+                            .stacksTo(1)
+                            .rarity(Rarity.EPIC)
+                            .fireResistant()
+                            .attributes(SwordItem.createAttributes(ORICHALCUM_TIER, 11, -2.2F))));
 }

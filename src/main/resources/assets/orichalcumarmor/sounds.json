@@ -1,0 +1,13 @@
+{
+  "clarent_blood_arthur": {
+    "subtitle": "subtitles.orichalcumarmor.clarent_blood_arthur",
+    "sounds": [
+      {
+        "name": "orichalcumarmor:clarent_blood_arthur",
+        "volume": 1,
+        "pitch": 1,
+        "stream": false
+      }
+    ]
+  }
+}

@@ -13,7 +13,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -50,7 +49,6 @@ public class SanctifiedEnchantingMenu extends AbstractContainerMenu {
         super(ModMenus.SANCTIFIED_ENCHANTING.get(), containerId);
         this.access = access;
 
-        // Slot 0: Relic Pedestal Slot
         this.addSlot(new Slot(relicContainer, 0, 80, 22) {
             @Override
             public boolean mayPlace(ItemStack stack) {
@@ -58,14 +56,12 @@ public class SanctifiedEnchantingMenu extends AbstractContainerMenu {
             }
         });
 
-        // Player Inventory (3x9)
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
                 this.addSlot(new Slot(playerInv, col + row * 9 + 9, 8 + col * 18, 94 + row * 18));
             }
         }
 
-        // Player Hotbar (1x9)
         for (int col = 0; col < 9; col++) {
             this.addSlot(new Slot(playerInv, col, 8 + col * 18, 152));
         }
@@ -74,6 +70,7 @@ public class SanctifiedEnchantingMenu extends AbstractContainerMenu {
     public static boolean isOrichalcumGear(ItemStack stack) {
         if (stack.isEmpty()) return false;
         return stack.is(ModItems.ORICHALCUM_SWORD.get())
+                || stack.is(ModItems.CLARENT.get())
                 || stack.is(ModItems.ORICHALCUM_HELMET.get())
                 || stack.is(ModItems.ORICHALCUM_CHESTPLATE.get())
                 || stack.is(ModItems.ORICHALCUM_LEGGINGS.get())
@@ -98,14 +95,12 @@ public class SanctifiedEnchantingMenu extends AbstractContainerMenu {
         if (stack.isEmpty()) {
             return;
         }
-
         int xpCost = OrichalcumConfig.ENCHANT_XP_COST.get();
         if (!player.getAbilities().instabuild && player.experienceLevel < xpCost) {
             return;
         }
 
         var enchantRegistry = player.level().registryAccess().registryOrThrow(Registries.ENCHANTMENT);
-
         if (action == SanctifyEnchantPayload.ACTION_LOOTING_X && isOrichalcumGear(stack)) {
             int level = OrichalcumConfig.LOOTING_LEVEL.get();
             Holder<Enchantment> looting = enchantRegistry.getHolderOrThrow(Enchantments.LOOTING);

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GGG",
+    "GSG",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "orichalcumarmor:pure_gold_block"
+    },
+    "S": {
+      "item": "orichalcumarmor:orichalcum_sword"
+    }
+  },
+  "result": {
+    "id": "orichalcumarmor:clarent",
+    "count": 1
+  }
+}

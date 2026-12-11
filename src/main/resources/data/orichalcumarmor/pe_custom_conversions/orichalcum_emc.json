@@ -1,8 +1,8 @@
 {
-  "comment": "Maps and pins exact ProjectE EMC values for Pure Gold (576 Condensed Gold Blocks) and every sanctuary block crafted from it.",
+  "comment": "Maps and pins exact ProjectE EMC values for Pure Gold (576 Condensed Gold Blocks) using values.before so Clarent and all sanctuary blocks inherit full EMC cleanly.",
   "groups": {
     "pure_gold_forging": {
-      "comment": "Pure Gold forged from Condensed Gold Blocks",
+      "comment": "Pure Gold forged from 576 Condensed Gold Blocks",
       "conversions": [
         {
           "output": "orichalcumarmor:pure_gold_block",
@@ -15,11 +15,8 @@
     }
   },
   "values": {
-    "after": {
-      "orichalcumarmor:pure_gold_block": 95551488,
-      "orichalcumarmor:church_altar": 286657680,
-      "orichalcumarmor:golden_cross": 477757440,
-      "orichalcumarmor:sanctified_enchanting_table": 764428704
+    "before": {
+      "orichalcumarmor:pure_gold_block": 95551488
     }
   }
 }

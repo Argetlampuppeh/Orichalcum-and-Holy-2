@@ -51,7 +51,6 @@ public class OrichalcumEvents {
         Player player = event.getEntity();
         boolean fullSet = hasFullOrichalcumArmor(player);
 
-        // 1. Double Sprint Speed on both client and server for instant, zero-lag responsiveness
         AttributeInstance moveSpeed = player.getAttribute(Attributes.MOVEMENT_SPEED);
         if (moveSpeed != null) {
             if (fullSet && player.isSprinting()) {
@@ -76,12 +75,10 @@ public class OrichalcumEvents {
         boolean darkvision = !OrichalcumConfig.SPEC.isLoaded() || OrichalcumConfig.ENABLE_DARKVISION.get();
         boolean elementalImmunity = !OrichalcumConfig.SPEC.isLoaded() || OrichalcumConfig.ENABLE_ELEMENTAL_IMMUNITY.get();
 
-        // 2. Permanent Darkvision (instant on equip, 360-tick buffer prevents vanilla <10s flicker)
         if (darkvision) {
             refreshAmbientEffect(player, MobEffects.NIGHT_VISION);
         }
 
-        // 3. Lava, Fire & Drowning Immunity upkeep
         if (elementalImmunity) {
             if (player.isOnFire()) {
                 player.clearFire();
@@ -111,7 +108,6 @@ public class OrichalcumEvents {
                 || source.is(DamageTypes.ON_FIRE)
                 || source.is(DamageTypes.HOT_FLOOR)
                 || source.is(DamageTypes.DROWN);
-
         if (isElemental) {
             event.setCanceled(true);
             player.clearFire();
@@ -125,16 +121,19 @@ public class OrichalcumEvents {
         if (target.level().isClientSide()) {
             return;
         }
-        if (!(event.getSource().getEntity() instanceof LivingEntity attacker)) {
+        // Only apply melee sword blessings on direct melee hits (not Clarent's beam projectile)
+        if (!(event.getSource().getDirectEntity() instanceof LivingEntity attacker)) {
             return;
         }
-        if (!attacker.getMainHandItem().is(ModItems.ORICHALCUM_SWORD.get())) {
+        ItemStack mainHand = attacker.getMainHandItem();
+        boolean isOrichalcumBlade = mainHand.is(ModItems.ORICHALCUM_SWORD.get())
+                || mainHand.is(ModItems.CLARENT.get());
+        if (!isOrichalcumBlade) {
             return;
         }
 
-        // Orichalcum Sword innate blessings: Fire Aspect III, Smite IV, Bane of Arthropods IV
+        // Innate blessings: Fire Aspect III, Smite IV, Bane of Arthropods IV
         target.igniteForSeconds(12.0F);
-
         float bonusDamage = 0.0F;
         if (target.getType().is(EntityTypeTags.SENSITIVE_TO_SMITE)) {
             bonusDamage += 10.0F; // Smite IV (+2.5 x 4)
@@ -143,7 +142,6 @@ public class OrichalcumEvents {
             bonusDamage += 10.0F; // Bane of Arthropods IV (+2.5 x 4)
             target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 3));
         }
-
         if (bonusDamage > 0.0F) {
             event.setNewDamage(event.getNewDamage() + bonusDamage);
         }
@@ -158,8 +156,6 @@ public class OrichalcumEvents {
             return;
         }
 
-        // ResultSlot.onTake removes 1 per slot right after this event fires;
-        // remove 63 here so all 9 full stacks (576 Condensed Gold Blocks) are consumed cleanly.
         Container craftGrid = event.getInventory();
         for (int i = 0; i < craftGrid.getContainerSize(); i++) {
             ItemStack slotStack = craftGrid.getItem(i);
@@ -167,7 +163,6 @@ public class OrichalcumEvents {
                 craftGrid.removeItem(i, 63);
             }
         }
-
         Player player = event.getEntity();
         if (!player.level().isClientSide()) {
             player.level().playSound(null, player.blockPosition(),
